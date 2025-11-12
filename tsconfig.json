@@ -1,0 +1,28 @@
+{
+  "extends": "@tsconfig/node20/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "baseUrl": ".",
+    "outDir": "./dist",
+    "sourceMap": true,
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "~/*": ["*"], // This is a wildcard import for all files in the root directory
+      "~/src/*": ["src/*"],
+      "~/services": ["src/services/index"],
+      "~/repositories": ["src/repositories/index"],
+      "~/config": ["src/config/index"],
+      "~/controllers": ["src/controllers/index"],
+      "~/routes": ["src/routes/index"]
+    }
+  },
+  "ts-node": {
+    "transpileOnly": true,
+    "require": ["tsconfig-paths/register"]
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "generated"]
+}
